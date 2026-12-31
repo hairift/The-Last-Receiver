@@ -1,30 +1,30 @@
-KAMIKAZE FPV    1.0.0
-Operasi SAR di Lembah Aruna
+THE LAST RECEIVER    2.0.0
+Kaliwungu, 17 November 1996
 
-Pilih Misi bantuan dengan Enter. Terbang menuju penanda kuning,
-lalu lepaskan tombol gerak saat berada kurang dari lima meter dari pos.
-Pertahankan posisi selama 1,2 detik. Sambungkan sembilan pos.
-Benturan keras menambah tiga detik. Mode bebas tanpa penalti waktu.
+Sari sudah tujuh tahun menghilang. Malam ini, telepon di seberang
+jalan berdering. Pakai headphone untuk mendengar arahnya.
 
-W A S D        Terbang mendatar
-Spasi, Shift   Naik, turun
-Q, E           Putar kiri, kanan
-C              Kamera FPV atau kamera luar
-T              Siang atau senja
-F1             Panduan termasuk stik
-H              Tampilkan QR untuk HP di jaringan Wi-Fi pribadi yang sama
-Backspace      Putuskan koneksi saat panel QR terbuka
-Esc            Jeda atau kembali
-R              Ulang
-F11            Layar penuh
-Panah          Pilih menu dan ubah volume
+W A S D          Berjalan
+Mouse            Melihat sekeliling
+Shift            Berlari
+E atau klik      Interaksi dan lanjutkan cerita
+F                Senter
+H                Petunjuk
+J                Jurnal
+A dan D          Ubah saluran televisi
+Esc              Jeda dan kembali
+F11              Layar penuh
 
-QR hanya berlaku untuk sesi lokal. Pilih alamat PC yang cocok dengan
-Wi-Fi melalui panah kiri dan kanan. Jika Windows menampilkan dialog
-firewall, koneksi membutuhkan akses jaringan privat pada TCP 8793.
-Jangan bagikan QR. Pilih jaringan tepercaya.
+Mode santai di Pengaturan meniadakan pengejaran tanpa mengubah cerita.
+Peringatan untuk pemain yang peka terhadap kilatan cahaya, suara mendadak
+dan gangguan gambar. Volume bisa diatur sebelum bermain.
 
-Kode, kredit dan dokumentasi
-https://github.com/hairift/Kamikaze
-Lisensi dan atribusi tersedia di folder Lisensi.
+Kemajuan disimpan otomatis pada titik cerita terakhir. Mulai baru
+mengganti titik simpan dan mempertahankan koleksi catatan dan akhir.
+Pilih Ulang dari pos dari menu jeda jika kehilangan arah.
+
+Ekstrak seluruh ZIP jika memakai versi portabel. Letakkan TheLastReceiver.exe
+dan TheLastReceiver.pck berdampingan. Game dapat dimainkan tanpa internet.
+
+https://github.com/hairift/The-Last-Receiver
 

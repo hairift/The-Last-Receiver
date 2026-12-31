@@ -1,98 +1,102 @@
-<p align="center"><img src="dok/logo.png" width="92" alt="Ikon Kamikaze FPV"></p>
-
-<h1 align="center">Kamikaze FPV</h1>
-<p align="center"><b>Operasi SAR di Lembah Aruna</b></p>
+<p align="center"><img src="dok/logo.png" width="78" alt="Gagang telepon merah"></p>
+<h1 align="center">The Last Receiver</h1>
+<p align="center"><b>Kaliwungu, 17 November 1996</b></p>
 <p align="center">
-<a href="https://github.com/hairift/Kamikaze/releases/tag/v1.0.0"><img alt="Versi 1.0.0" src="https://img.shields.io/badge/versi-1.0.0-ffcd40?style=flat-square"></a>
-<img alt="Godot 4.5.1" src="https://img.shields.io/badge/Godot-4.5.1-478cbf?logo=godotengine&logoColor=white&style=flat-square">
-<img alt="Windows 64 bit" src="https://img.shields.io/badge/Windows-x64-16384a?style=flat-square">
-<a href="LICENSE"><img alt="Lisensi MIT" src="https://img.shields.io/badge/kode-MIT-277a63?style=flat-square"></a>
+<a href="https://github.com/hairift/The-Last-Receiver/releases/tag/v2.0.0"><img alt="Versi 2.0.0" src="https://img.shields.io/badge/versi-2.0.0-a74236?style=flat-square"></a>
+<img alt="Godot" src="https://img.shields.io/badge/Godot-4.5.1-334759?style=flat-square&logo=godotengine&logoColor=white">
+<img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-222b34?style=flat-square">
+<a href="LICENSE"><img alt="Kode MIT" src="https://img.shields.io/badge/kode-MIT-875b34?style=flat-square"></a>
 </p>
 
-![Menu utama dengan drone bantuan di atas jalan Lembah Aruna](dok/menu.png)
+![Menu utama The Last Receiver](dok/judul.png)
 
-Badai memutus komunikasi relawan. Terbanglah menyusuri jalan industri, lewati menara pendingin dan sambungkan **sembilan pos**. Setelah pos keenam, berbaliklah menuju kamp awal. Waktu terbaik tersimpan di komputer.
+**Tujuh tahun setelah Sari menghilang, telepon umum di seberang jalan berdering.** Di ujung sambungan, adikmu minta dijemput dari rumah yang sudah lama kosong.
 
-**[Unduh installer Windows x64](https://github.com/hairift/Kamikaze/releases/download/v1.0.0/Kamikaze-FPV-1.0.0-Setup.exe)** · [Versi portabel](https://github.com/hairift/Kamikaze/releases/download/v1.0.0/Kamikaze-FPV-1.0.0-Portable.zip) · [Checksum SHA-256](https://github.com/hairift/Kamikaze/releases/download/v1.0.0/SHA256SUMS.txt)
+Ikuti suara dering, putar rekaman lama, dan telusuri rumah keluarga dari kamar atas hingga ruang bawah tanah. Saat listrik padam, pilih siapa yang akan kamu bawa pulang.
 
-## Terbang pertama
+**[Unduh installer Windows x64](https://github.com/hairift/The-Last-Receiver/releases/download/v2.0.0/The-Last-Receiver-2.0.0-Setup.exe)** · [ZIP portabel](https://github.com/hairift/The-Last-Receiver/releases/download/v2.0.0/The-Last-Receiver-2.0.0-Portable.zip) · [Checksum SHA-256](https://github.com/hairift/The-Last-Receiver/releases/download/v2.0.0/SHA256SUMS.txt)
 
-1. Jalankan installer lalu buka **Kamikaze FPV** dari Start. Untuk versi portabel, ekstrak seluruh ZIP terlebih dahulu. Biarkan Kamikaze.exe dan Kamikaze.pck berdampingan.
-2. Pilih **Misi bantuan**. Tahan W, lalu lepas sekitar 6 meter sebelum penanda agar drone sempat melambat.
-3. Jaga jarak kurang dari 5 meter dari pusat pos dengan laju di bawah 4 meter per detik selama 1,2 detik. Lingkaran putih menunjukkan kemajuan. Jika keluar, hitungan pos itu diulang.
-4. Ikuti penanda berikutnya. Benturan keras menambah 3 detik. Pilih **Terbang bebas** untuk mencoba kamera, menjelajahi hutan atau melihat lalu lintas tanpa penalti.
+## Sebelum bermain
 
-Game ini menggunakan gerak arkade dengan bantuan melayang. Seluruh lingkungan dan tugas bersifat fiktif. Tidak ada fungsi tempur, koneksi ke drone fisik atau model aerodinamika tervalidasi. Dibutuhkan Windows x64 dan dukungan OpenGL 3.3. Berkas Windows belum ditandatangani secara digital.
+- Gim horor pendek, pemain tunggal, sudut pandang orang pertama. Teks dan menu dalam bahasa Indonesia. Percakapan disajikan sebagai teks.
+- Eksplorasi jalan berkabut, van petugas, pekarangan dan tiga tingkat rumah. Ada tiga catatan tersembunyi serta dua akhir.
+- Ingin menjelajah tanpa dikejar? Buka **Pengaturan**, pilih **Mode santai**, lalu tekan panah kanan. Kedua akhir tetap tersedia.
+- Gim ini mengandung kilatan cahaya, gangguan gambar dan suara mendadak. Mode santai hanya mematikan pengejaran.
+- Mainkan secara luring di Windows x64 dengan dukungan OpenGL 3.3. Installer belum ditandatangani secara digital.
+
+## Mulai bermain
+
+1. Buka installer dan jalankan **The Last Receiver** dari Start. Jika memakai ZIP, ekstrak seluruh isinya. Biarkan TheLastReceiver.exe dan TheLastReceiver.pck dalam satu folder.
+2. Gunakan headphone bila ada. Pilih **Mulai baru**, lalu dekati bilik bercahaya merah. Arahkan pandangan ke telepon dan tekan **E**.
+3. Gunakan **J** untuk membaca petunjuk. Penunjuk layar menunjukkan arah lurus ke benda, sehingga kamu tetap perlu mencari pintu dan tangga.
+4. Permainan menyimpan kemajuan saat tahap cerita berganti. **Lanjutkan** mengembalikanmu ke titik aman tahap itu. Memulai ulang cerita mempertahankan koleksi catatan dan akhir.
 
 ## Galeri
 
 <details open>
-<summary><b>Kokpit FPV dan terbang bebas</b></summary>
+<summary><b>Jalan dan rumah keluarga</b></summary>
 
-![Pos pertama dari kamera FPV](dok/fpv.png)
-![Kamera luar di kamp bantuan](dok/bebas.png)
-![Terbang saat senja](dok/senja.png)
+![Jalan saat malam](dok/awal.png)
+![Bilik telepon](dok/bilik.png)
+![Teras rumah](dok/rumah.png)
 </details>
 
 <details>
-<summary><b>Menu, panduan dan pengendali HP</b></summary>
+<summary><b>Menjelajahi rumah</b></summary>
 
-![Halaman utama](dok/menu.png)
-![Panduan kendali](dok/panduan.png)
-![Halaman QR dengan alamat contoh](dok/hp.png)
-
-QR ini memakai alamat contoh. Pindai kode yang muncul di komputer saat bermain.
+![Ruang televisi](dok/ruang.png)
+![Tangga menuju lantai atas](dok/tangga.png)
+![Kamar di ujung lorong](dok/kamar.png)
+![Panel listrik bawah tanah](dok/bawah.png)
 </details>
 
 <details>
-<summary><b>Jeda, hasil misi dan tentang game</b></summary>
+<summary><b>Petunjuk dan antarmuka</b></summary>
 
+![Panggilan](dok/cerita.png)
+![Pemilih saluran](dok/saluran.png)
+![Buku catatan](dok/jurnal.png)
 ![Jeda](dok/jeda.png)
-![Hasil simulasi pengujian](dok/selesai.png)
-![Tentang Kamikaze](dok/tentang.png)
+![Pengaturan](dok/opsi.png)
+</details>
+
+<details>
+<summary><b>Bocoran sosok yang menghuni rumah</b></summary>
+
+![Sosok di lorong](dok/sosok.png)
 </details>
 
 ## Kendali
 
-| Aksi | Keyboard | Stik dengan pemetaan PlayStation | HP |
-| --- | --- | --- | --- |
-| Maju, mundur, geser | W S A D | Analog kanan | Stik kanan |
-| Naik dan turun | Spasi dan Shift | Analog kiri vertikal | Stik kiri vertikal |
-| Putar pandangan | Q dan E | Analog kiri horizontal | Stik kiri horizontal |
-| Pilih dan kembali | Enter dan Esc | Silang dan bulat | Mulai untuk misi |
-| Ganti kamera | C | Kotak | Kamera |
-| Ulang | R | Segitiga | Ulang |
-| Jeda | Esc atau P | Start | Jeda |
-| Ganti cahaya | T | L1 | Lewat komputer |
-| Panel QR | H | R1 | Pindai layar |
-| Pilih menu | Panah atas dan bawah atau klik | D-pad vertikal | Lewat komputer |
-| Volume | Panah kiri dan kanan | D-pad horizontal | Lewat komputer |
-| Panduan dan layar penuh | F1 dan F11 | Panduan melalui menu | Lewat komputer |
+| Aksi | Komputer | Stik dengan pemetaan Godot |
+| --- | --- | --- |
+| Berjalan | WASD | Analog kiri |
+| Melihat | Mouse | Analog kanan |
+| Berlari | Shift | Pemicu kanan |
+| Interaksi dan pilihan | E, Enter atau klik kiri | Tombol bawah |
+| Senter | F | Tombol kiri |
+| Jurnal | J | Tombol atas |
+| Navigasi menu | Panah atau mouse | D-pad |
+| Saluran televisi | A dan D atau panah | D-pad kiri dan kanan |
+| Jeda dan kembali | Esc | Start atau tombol kanan |
+| Petunjuk lokasi | H | Buka jurnal |
+| Layar penuh | F11 | Menu pengaturan |
 
-Stik pertama yang dikenali Godot digunakan. PS3 dan PS4 bergantung pada pemetaan dan driver Windows. Uji tombol dilakukan dengan input sintetis. Perangkat fisik belum diuji.
+Dukungan stik memakai perangkat pertama yang dikenali Godot. Pengujian perangkat fisik belum dilakukan.
 
-### HP dan QR
+## Untuk pengembang
 
-Hubungkan PC dan HP ke Wi-Fi pribadi yang sama. Tekan **H**. Jika PC punya beberapa alamat, pilih adaptor Wi-Fi dengan tombol kiri dan kanan. Pindai QR dengan kamera HP. Pilih **Mulai** di HP, lalu gunakan kedua ibu jari. Tekan H dan Backspace untuk menutup sesi. Esc hanya menyembunyikan panel.
-
-Game menyajikan halaman lokal lewat HTTP pada port TCP 8793, tanpa enkripsi. Gunakan jaringan tepercaya dan jangan bagikan QR. Bila tidak tersambung, periksa izin firewall untuk jaringan privat, alamat adaptor dan isolasi klien Wi-Fi. Input HP kembali netral jika tidak ada paket selama 350 milidetik.
-
-Jika kamera hanya menyalin tautan, buka **[Kendali HP di Vercel](https://kamikaze-fpv-hairift.vercel.app)** dan tempel tautan QR. Halaman publik memeriksa format alamat di HP, lalu membuka stik dari game melalui Wi-Fi. Konfigurasi opsional dijelaskan di [rancangan](dok/RANCANGAN.md). Rilis ini menggunakan koneksi lokal langsung. Situs publik tidak diperlukan.
-
-## Pengembangan
-
-Buka project.godot di Godot 4.5.1 Standard dan jalankan dengan F5. Untuk membuat rilis, pasang template ekspor Windows yang sesuai, rcedit dan Inno Setup 6. Sesuaikan lokasi executable bila belum ada di PATH.
+Buka project.godot dengan **Godot 4.5.1 Standard** dan tekan F5 setelah impor selesai. Untuk ekspor Windows, pasang template ekspor Windows x64 versi yang sama, rcedit dan Inno Setup 6.
 
 ~~~powershell
 godot --headless --import --verbose
-godot --headless --script res://uji/kendali.gd --quit-after 600
-godot --audio-driver Dummy --script res://uji/pratinjau.gd --quit-after 220
+godot --headless --script res://uji/rute.gd --quit-after 240
+godot --headless --script res://uji/perilaku.gd --quit-after 240
+godot --audio-driver Dummy --script res://uji/foto.gd --quit-after 150
 .\rilis.ps1 -Godot godot -Rcedit rcedit -Iscc ISCC
 ~~~
 
-Jika impor pertama terhenti saat memuat font, ulangi perintah impor di atas. Uji kedua memerlukan layar grafis dan menulis ulang PNG galeri. Hasil ekspor ada di folder build. Rekor dan volume tersimpan di `%APPDATA%\Godot\app_userdata\Kamikaze FPV\pilot.cfg`.
+Jika proses impor awal tertutup saat memuat font atau audio, ulangi perintah impor. Pastikan kedua uji menampilkan **LULUS** dan tidak ada kesalahan skrip. Uji foto membutuhkan layar grafis dan menulis ulang galeri. Hasil ekspor ada di build.
 
-**[Rancangan, rumus dan skenario uji](dok/RANCANGAN.md)** · **[Panduan ringkas](Panduan.txt)** · **[Kredit aset](KREDIT.md)**
-
-Hak cipta 2026 hairift. Kode game dan halaman kendali memakai [lisensi MIT](LICENSE). Lisensi aset, pustaka dan mesin tercantum dalam kredit.
+**[Rancangan, rumus, dan panduan rute](dok/RANCANGAN.md)** · [Kredit dan lisensi aset](KREDIT.md) · [Panduan singkat](Panduan.txt) · [Lisensi MIT](LICENSE)
 

@@ -1,11 +1,11 @@
 config_version=5
 [application]
-config/name="Kamikaze FPV"
-config/version="1.0.0"
+config/name="The Last Receiver"
+config/version="2.0.0"
 run/main_scene="res://utama.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
-config/icon="res://aset/logo.svg"
-boot_splash/bg_color=Color(0.04,0.09,0.12,1)
+config/icon="res://seni/gagang.svg"
+boot_splash/bg_color=Color(0.008,0.01,0.014,1)
 boot_splash/show_image=false
 [display]
 window/size/viewport_width=1280
@@ -16,3 +16,7 @@ window/stretch/aspect="keep"
 renderer/rendering_method="gl_compatibility"
 anti_aliasing/quality/msaa_3d=2
 textures/default_filters/use_nearest_mipmap_filter=false
+
+
+[threading]
+worker_pool/max_threads=2

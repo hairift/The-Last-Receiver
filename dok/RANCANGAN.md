@@ -1,92 +1,67 @@
-# Rancangan Operasi SAR
+# Rancangan The Last Receiver
 
-## Alur permainan
+## Janji permainan
 
-Pemain mengendalikan satu drone pembawa perlengkapan. Tiga kamp di tepi jalan, deretan pabrik dan hutan pinus membantu pemain mengenali posisi. Lampu jalan dan menara menjadi penghalang. Warga berjalan bolak-balik, sedangkan ambulans, truk, pemadam dan kart berpengemudi menyusuri dua lajur. Kendaraan bergerak dan warga berfungsi sebagai latar dan tidak mempunyai tabrakan. Penghalang statis memakai kotak pendekatan. Pos di udara adalah penanda antarmuka.
+Pemain diberi waktu untuk mendengar dan mengamati sebelum harus mengambil keputusan. Tidak ada senjata, inventaris rumit atau batas waktu global. Bilik merah menjadi tanda awal dan salah satu tujuan akhir. Cahaya monitor menandai van, bohlam kuning menandai teras, dan lampu merah kecil menandai panel listrik.
+
+Cerita berlangsung di lokasi fiktif. Hujan, kabut, cahaya yang sesekali berkedip dan derit dari belakang mengubah suasana. Model rumah, jalan, halaman, perabot dan bilik berasal dari satu paket [Abandoned House](https://elbolilloduro.itch.io/abandoned-house). Penataan cahaya, respons interaksi, jalur sosok dan cerita dikerjakan di Godot.
+
+## Alur
 
 ~~~mermaid
-flowchart LR
-  A[Menu utama] --> B[Misi bantuan]
-  A --> C[Terbang bebas]
-  B --> D{Pos stabil}
-  D -->|Belum| B
-  D -->|Sudah| E{Sembilan pos}
-  E -->|Belum| B
-  E -->|Sudah| F[Hasil dan rekor]
-  F --> A
-  C --> G[Jeda]
-  B --> G
-  G --> A
-  G --> H[Lanjutkan sesi]
+flowchart TD
+   A[Telepon umum] --> B[Radio di dekat van]
+   B --> C[Pintu utama]
+   C --> D[Saluran televisi]
+   D --> E[Peti di kamar atas]
+   E --> F[Sakelar ruang bawah tanah]
+   F --> G{Pilihan pulang}
+   G --> H[Telepon]
+   G --> I[Van]
 ~~~
 
-| Modul | Tanggung jawab |
+Tiga catatan opsional ada di papan petugas, meja di ruang kiri, dan layar pengawas bawah tanah. Koleksinya tetap tersimpan bila pemain menamatkan cerita. Dua akhir dibedakan oleh benda terakhir yang dipilih, bukan oleh jumlah catatan.
+
+<details>
+<summary><b>Panduan lengkap bila tersesat. Mengandung bocoran.</b></summary>
+
+1. Dekati sisi terbuka bilik merah. Angkat gagang, lalu seberangi jalan ke meja monitor di belakang van.
+2. Ingat tanggal rekaman. Ikuti trotoar ke jalan setapak menuju teras bercahaya kuning.
+3. Buka pintu dan masuk ke ruang kanan. Televisi berada dekat tembok depan. Pilih saluran **17**, lalu tekan E.
+4. Keluar ke tengah rumah, naik tangga, belok kanan, dan cari pintu di sebelah kanan mendekati ujung lorong. Lihat ke bawah di dekat peti.
+5. Turun ke lantai dasar. Berjalan lewat dapur menuju ujung seberang tangga pertama. Susuri tangga sempit yang turun di bawah tangga tadi. Cari kabel di tembok dan panel kecil yang berdenyut merah.
+6. Setelah menarik sakelar, kembali lewat tangga yang sama. Dalam mode biasa, sosok menyusuri rute yang baru dilewati pemain. Sorot dengan senter untuk memperlambatnya atau berlari menjauh. Bila tertangkap, pemain kembali ke tahap terakhir.
+7. Jawab telepon di bilik atau berinteraksi dengan bagian belakang van di sisi jalan. Keduanya bisa dipilih di mode santai.
+
+</details>
+
+## Struktur kode
+
+| Berkas | Tanggung jawab |
 | --- | --- |
-| utama.tscn dan utama.gd | Keadaan menu, putaran fisika, pembacaan input, kamera, pemutar suara dan penyimpanan |
-| lembah.gd | Menyusun GLB, menyesuaikan skala, menanam pohon memakai seed 824, mengatur cahaya dan animasi |
-| layar.gd | Menggambar panel dan instrumen pada bidang 1280 × 720 dengan skala proporsional |
-| ponsel.gd dan web/index.html | Menyajikan halaman dua stik, memeriksa jalur sesi dan membaca empat sumbu |
-| qr | Pustaka QR dari Greaby, kode asli pihak ketiga |
-| rilis.ps1 dan pasang.iss | Ekspor game, ikon Windows, installer per pengguna, ZIP dan checksum |
+| utama.gd | Pemain, kamera, pengaturan, tahap cerita, catatan, penyimpanan dan pengejaran |
+| dunia.gd | Model GLB, pencahayaan, suara spasial, pintu, kabut dan permukaan tabrakan |
+| layar.gd | Menu, panduan, jurnal, dialog dan penunjuk dalam bidang 1280 × 720 |
+| film.gdshader | Butiran gambar, hujan, penggelapan tepi dan gangguan visual |
+| uji/rute.gd | Pengujian fisika dan interaksi dari jalan sampai kedua akhir |
+| uji/perilaku.gd | Pengujian menu, senter, jeda, saluran, pengejaran dan mode santai |
+| uji/foto.gd | Pengambilan gambar viewport tanpa menimpa simpanan pemain |
+| uji/ukur.gd dan uji/cek.gd | Pemeriksaan ketinggian tangga serta nama dan ukuran model |
+| rilis.ps1 dan pasang.iss | Ekspor, ikon, paket portabel, installer Windows dan checksum |
 
-## Matematika gerak dalam game
+## Rumus
 
-Semua angka berikut adalah parameter permainan. Satu unit dunia ditampilkan sebagai satu meter. Model ini mengatur kecepatan secara langsung, dengan ketinggian stabil saat stik dilepas. Tidak ada simulasi motor individual, massa, gaya angkat, turbulensi atau konsumsi baterai.
+**Gerak.** Vektor masukan horizontal dibatasi panjangnya menjadi satu agar diagonal tidak lebih cepat. Vektor diputar mengikuti arah kamera. Laju berjalan 2,52 unit per detik dan laju lari 4,65. Gravitasi permainan mengurangi kecepatan vertikal sebesar $18\Delta t$ per langkah. Saat bertemu penghalang, pemain menguji ruang kepala, gerak ke depan dan pijakan turun sebelum menaiki anak tangga hingga 0,32 unit.
 
-| Besaran | Nilai | Efek |
-| --- | --- | --- |
-| Kecepatan mendatar | 18 unit per detik | Panjang vektor input dibatasi satu agar diagonal tidak lebih cepat |
-| Kecepatan vertikal | 8 unit per detik | Terpisah dari kecepatan mendatar |
-| Kecepatan putar | 2,1 radian per detik | Arah input mendatar mengikuti sudut pandang |
-| Respons gerak | 3,5 per detik | Menentukan seberapa cepat laju menyesuaikan input |
-| Batas area | X ±122, Z ±124, Y 0,6 hingga 64 | Drone memantul kecil di pinggir area |
-| Peredam benturan | −0,25 | Membalik arah kecepatan dan menyisakan seperempat besarannya |
+**Peredaman kamera.** Tinggi mata mengikuti posisi kaki dengan bobot $a=1-e^{-17\Delta t}$. Rumus $y_{baru}=y_{lama}+a(y_{kaki}+1.51-y_{lama})$ mengurangi hentakan tangga. Ayunan mata maksimum 0,026 unit mengikuti jarak tempuh, sehingga tidak berlanjut saat pemain berhenti.
 
-### Inersia
+**Interaksi.** Jarak antara mata dan benda dihitung dengan $d=\lVert p_{benda}-p_{mata}\rVert$. Jarak benda utama harus kurang dari 2,15 unit dan catatan kurang dari 1,65 unit. Hasil kali titik antara arah pandang dan arah ke benda harus melebihi 0,33. Pengujian ini memakai arah dan jarak, sehingga benda yang dekat dengan sekat tipis kadang bisa dipilih dari samping.
 
-Pada setiap langkah waktu $\Delta t$, game menghitung bobot peralihan dan kecepatan baru.
+**Pengejaran.** Jejak diambil setiap 0,12 detik bila posisi telah bergeser lebih dari 0,2 unit. Sosok mulai bergerak setelah sembilan detik permainan aktif. Lajunya 2,16 unit per detik atau 0,28 saat disorot dari jarak di bawah 12 unit. Gangguan gambar mengikuti $\max(0,1-d/9)$ hingga nilai satu. Mode santai mematikan pengejaran, sedangkan penampakan cerita tetap ada.
 
-$$
-a = 1-e^{-3.5\Delta t}, \qquad
-\vec v_{baru}=\vec v_{lama}+a(\vec v_{tujuan}-\vec v_{lama})
-$$
+**Simpanan.** File lokal berada di `%APPDATA%\Godot\app_userdata\The Last Receiver\sambungan.cfg`. Nilai tahap menyimpan titik pemeriksaan. Tiga bit untuk catatan dan dua bit untuk akhir menyimpan koleksi pemain. Mulai baru mengganti tahap. Uji otomatis menonaktifkan penulisan file ini.
 
-Perpindahan yang diminta ke CharacterBody3D adalah $\vec v_{baru}\Delta t$. Mesin memeriksa tabrakan sepanjang perpindahan. Pada 60 langkah per detik, $a$ sekitar 0,0567. Saat W dilepas dari laju 18, setelah 0,5 detik laju tinggal sekitar 3,13 unit per detik. Inilah alasan drone masih meluncur saat mendekati pos. Coba ubah angka 3,5 menjadi 6 di salinan proyek untuk membandingkan jarak berhenti.
+## Batas pengujian
 
-### Instrumen dan skor
-
-Kecepatan tampil dalam kilometer per jam dengan rumus $3.6\lVert\vec v\rVert$. Lingkaran pos dihitung dari proyeksi titik dunia ke layar. Pos aktif bila jarak Euclidean $\lVert p-p_{pos}\rVert<5$ dan laju kurang dari 4 selama 1,2 detik berturut-turut. Jika salah satu syarat gagal, waktu stabil kembali nol.
-
-$$
-t_{hasil}=t_{bermain}+3N_{benturan}
-$$
-
-Benturan dihitung hanya pada laju lebih dari 5 dengan jeda penalti 1,2 detik. Waktu berhenti di menu jeda. Rekor diganti hanya bila hasil baru lebih kecil.
-
-## Koneksi HP
-
-Game memilih alamat IPv4 privat. Saat sesi baru, 16 byte acak dikodekan sebagai 32 karakter heksadesimal untuk jalur URL. Browser menerima HTML dari PC, lalu mengirim empat nilai sumbu dan satu aksi sekitar 32 milidetik setelah permintaan sebelumnya selesai. Pengendali mengabaikan input nonnumerik dan membatasi tiap sumbu ke rentang −1 sampai 1. Server menangani maksimal 12 koneksi bersamaan. Sesi berhenti saat alamat diganti, Backspace ditekan di panel QR, atau game ditutup.
-
-### Halaman opsional Vercel
-
-Halaman [Kendali HP](https://kamikaze-fpv-hairift.vercel.app) menerima tautan dari QR lokal. Untuk membuat salinan sendiri, publikasikan direktori web sebagai proyek statis tanpa proses build. Tambahkan bagian berikut ke project.godot sebelum ekspor. Ganti domain contoh dengan domain deployment yang sebenarnya.
-
-~~~ini
-[kendali]
-situs="https://nama-proyek.vercel.app"
-~~~
-
-QR kemudian membuka halaman tersebut dengan alamat lokal dan jalur sesi pada fragmen URL. JavaScript memeriksa format alamat privat dan mengalihkan browser ke halaman lokal yang dijalankan game. Browser dapat meminta izin akses jaringan lokal atau menolak perpindahan ke HTTP. Kosongkan pengaturan untuk kembali ke QR langsung. Vercel hanya berfungsi sebagai halaman pengantar, tanpa relay jarak jauh.
-
-## Verifikasi
-
-| Skenario | Metode |
-| --- | --- |
-| Gerakan W dan jeda | Masukkan event keyboard, periksa perpindahan dan posisi selama jeda |
-| Stik | Kirim tombol silang sintetis untuk melanjutkan |
-| Kendali HP | GET dan POST dengan klien HTTP pada loopback, cek sumbu, kamera, penolakan jalur salah dan batas waktu |
-| Misi penuh | Jalankan langkah fisika dengan input virtual menuju sembilan pos dan periksa halaman hasil |
-| Galeri | Ambil gambar viewport setelah frame selesai. QR memakai alamat dan token contoh |
-
-Pengujian otomatis tidak mengukur kenyamanan terbang, latensi Wi-Fi antargawai, kompatibilitas setiap driver atau kualitas suara di setiap speaker. Model dan animasi bergaya low-poly. Efek mesin berasal dari sampel kendaraan yang diubah tinggi nadanya.
+Rute pengujian menggunakan gerak dan tabrakan permainan dengan titik antara yang ditentukan. Ia menguji kedua pilihan akhir secara terpisah di bagian luar. Perilaku pengejaran diuji secara terpisah dari rute. Galeri memakai posisi kamera terpilih untuk memperlihatkan ruangan. Hasil ini tidak mengukur waktu bermain manusia, kenyamanan pengguna, atau performa semua perangkat.
 
