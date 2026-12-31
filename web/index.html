@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kamikaze FPV · Kendali</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}
+body{background:#0d1e27;color:#fff;font:bold 16px system-ui;margin:0;text-align:center}
+header{display:flex;justify-content:space-between;padding:3vh 5vw;color:#ffd04a}
+main{display:flex;align-items:center;justify-content:space-evenly;height:80dvh}
+section{display:grid;justify-items:center;gap:8px;font-size:12px;letter-spacing:2px}
+.pad{width:min(36vw,56vh);aspect-ratio:1;border:2px solid #629098;border-radius:50%;display:grid;place-items:center;background:linear-gradient(transparent 49.5%,#375361 50%,transparent 50.5%),linear-gradient(90deg,transparent 49.5%,#375361 50%,transparent 50.5%)}
+i{background:#ffd04a;width:30%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 8px #ffca4220}
+button{background:#ffd04a;border:0;font-weight:900;padding:14px 5px;width:20vw;color:#0d1e27;border-radius:5px}
+button+button{background:#d6f3ec}
+@media(orientation:portrait){main{flex-wrap:wrap;height:60vh;margin-top:14vh}section:nth-child(2){order:3;display:flex}button{width:29vw}}
+</style>
+<header><strong>KAMIKAZE FPV</strong><span id="status">Menghubungkan…</span></header>
+<main>
+<section>NAIK<div class="pad"><i></i></div>TURUN · PUTAR</section>
+<section><button data-aksi="mulai">MULAI</button><button data-aksi="kamera">KAMERA</button><button data-aksi="jeda">JEDA</button><button data-aksi="ulang">ULANG</button></section>
+<section>MAJU<div class="pad"><i></i></div>MUNDUR · GESER</section>
+</main>
+<script>
+const sumbu=[0,0,0,0], statusHP=document.querySelector('#status')
+const tujuan=location.hash.slice(1)
+const lokal=/^(192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}):8793\/[a-f0-9]{32}$/
+if(lokal.test(tujuan))location.replace('http://'+tujuan)
+let aksi=''
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>aksi=b.dataset.aksi)
+document.querySelectorAll('.pad').forEach((pad,nomor)=>{
+ let jari=null
+ function gerak(e){
+  if(e.pointerId!==jari)return
+  const kotak=pad.getBoundingClientRect(), r=kotak.width/2
+  let x=(e.clientX-kotak.left-r)/r,y=(e.clientY-kotak.top-r)/r
+  const panjang=Math.max(1,Math.hypot(x,y))
+  x/=panjang;y/=panjang
+  pad.firstChild.style.transform='translate('+x*r*.7+'px,'+y*r*.7+'px)'
+  sumbu[2*nomor]=x;sumbu[2*nomor+1]=y
+ }
+ pad.onpointerdown=e=>{if(jari===null){jari=e.pointerId;pad.setPointerCapture(jari);gerak(e)}}
+ pad.onpointermove=gerak
+ pad.onlostpointercapture=e=>{if(e.pointerId===jari){jari=null;pad.firstChild.style.transform='';sumbu[2*nomor]=sumbu[2*nomor+1]=0}}
+})
+document.onvisibilitychange=()=>{sumbu.fill(0);aksi=''}
+async function kirim(){
+ if(!document.hidden){
+  const tombol=aksi;aksi=''
+  try{
+   const hasil=await fetch(location.pathname+'?'+sumbu.map(x=>x.toFixed(2)).join(',')+','+tombol,{method:'POST',signal:AbortSignal.timeout(500)})
+   statusHP.textContent=hasil.ok?await hasil.text():'Pindai ulang QR'
+  }catch{statusHP.textContent='Terputus'}
+ }
+ setTimeout(kirim,32)
+}
+if(/^\/[a-f0-9]{32}$/.test(location.pathname))kirim()
+else statusHP.textContent='Tekan H di game dan pindai QR'
+</script></html>

@@ -1,0 +1,30 @@
+KAMIKAZE FPV    1.0.0
+Operasi SAR di Lembah Aruna
+
+Pilih Misi bantuan dengan Enter. Terbang menuju penanda kuning,
+lalu lepaskan tombol gerak saat berada kurang dari lima meter dari pos.
+Pertahankan posisi selama 1,2 detik. Sambungkan sembilan pos.
+Benturan keras menambah tiga detik. Mode bebas tanpa penalti waktu.
+
+W A S D        Terbang mendatar
+Spasi, Shift   Naik, turun
+Q, E           Putar kiri, kanan
+C              Kamera FPV atau kamera luar
+T              Siang atau senja
+F1             Panduan termasuk stik
+H              Tampilkan QR untuk HP di jaringan Wi-Fi pribadi yang sama
+Backspace      Putuskan koneksi saat panel QR terbuka
+Esc            Jeda atau kembali
+R              Ulang
+F11            Layar penuh
+Panah          Pilih menu dan ubah volume
+
+QR hanya berlaku untuk sesi lokal. Pilih alamat PC yang cocok dengan
+Wi-Fi melalui panah kiri dan kanan. Jika Windows menampilkan dialog
+firewall, koneksi membutuhkan akses jaringan privat pada TCP 8793.
+Jangan bagikan QR. Pilih jaringan tepercaya.
+
+Kode, kredit dan dokumentasi
+https://github.com/hairift/Kamikaze
+Lisensi dan atribusi tersedia di folder Lisensi.
+

@@ -1,0 +1,6 @@
+.godot/
+.kerja/
+build/
+.vercel/
+*.tmp
+aset/.*
