@@ -1,7 +1,7 @@
 [Setup]
 AppId=hairift.TheLastReceiver
 AppName=The Last Receiver
-AppVersion=2.0.0
+AppVersion=2.1.0
 AppPublisher=hairift
 AppPublisherURL=https://github.com/hairift/The-Last-Receiver
 DefaultDirName={localappdata}\Programs\The Last Receiver
@@ -9,7 +9,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=build
-OutputBaseFilename=The-Last-Receiver-2.0.0-Setup
+OutputBaseFilename=The-Last-Receiver-2.1.0-Setup
 SetupIconFile=seni\ikon.ico
 UninstallDisplayIcon={app}\TheLastReceiver.exe
 WizardStyle=modern

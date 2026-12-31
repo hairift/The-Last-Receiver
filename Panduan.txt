@@ -1,4 +1,4 @@
-THE LAST RECEIVER    2.0.0
+THE LAST RECEIVER    2.1.0
 Kaliwungu, 17 November 1996
 
 Sari sudah tujuh tahun menghilang. Malam ini, telepon di seberang
@@ -17,7 +17,8 @@ F11              Layar penuh
 
 Mode santai di Pengaturan meniadakan pengejaran tanpa mengubah cerita.
 Peringatan untuk pemain yang peka terhadap kilatan cahaya, suara mendadak
-dan gangguan gambar. Volume bisa diatur sebelum bermain.
+dan gangguan gambar. Volume utama dan musik diatur terpisah.
+Kumpulkan ketiga catatan untuk membuka pilihan ketiga saat listrik padam.
 
 Kemajuan disimpan otomatis pada titik cerita terakhir. Mulai baru
 mengganti titik simpan dan mempertahankan koleksi catatan dan akhir.

@@ -22,18 +22,40 @@ const PETUNJUK := [
 	"Sorot sosok dengan senter untuk memperlambatnya."]
 const AKSI := ["Angkat gagang","Putar rekaman","Buka pintu","Atur saluran","Buka peti","Tarik sakelar","Jawab panggilan","Tinggalkan rumah"]
 const CERITA := [
-	["Panggilan masuk","Kak, jangan tutup dulu. Aku masih di rumah.","Suara Sari. Adikku yang hilang tujuh tahun lalu.","Radio Bapak masih di meja dekat van. Putar kasetnya."],
-	["Kaset petugas","17 November 1996. Sambungan rumah ini sudah dicabut.","Kalau televisinya kembali menyala, cari saluran tanggal aku hilang.","Dua angka pertama, Kak. Jangan sampai lupa lagi."],
-	["Siaran terputus","Di layar tampak dua anak bersembunyi di kamar atas.","Yang lebih tua mengunci peti, lalu berlari turun.","Suara kecil menghitung dari dalam. Satu. Dua. Tiga."],
-	["Isi peti","Di bawah selimut ada gagang telepon. Kabelnya mengarah ke lantai.","Pada tutup peti tertulis dengan kuku kecil,","Kalau listrik mati, dia akan ikut pulang bersamamu."],
-	["Sambungan terakhir","Tidak ada arus. Tapi telepon di luar berdering lagi.","Ada langkah lain di tangga.","Angkat telepon untuk menjawab Sari, atau pergi dengan van."]]
+	["Giliran jaga","Dua ketukan pendek. Satu panjang. Kode kami waktu kecil.",
+	"Kak, kok belum cari aku? Aku sudah hitung sampai tujuh.",
+	"Tujuh tahun tak kudengar suara Sari. Lalu ia menyuruhku",
+	"memutar kaset Bapak di meja radio dekat van."],
+	["Pita sisi B","Suara Bapak, 17 November 1989. Malam Sari hilang.",
+	"Aku sudah cabut kabelnya. Telepon itu masih menirukan anakku.",
+	"Rekaman kamar kusimpan di televisi. Pilih tanggal hari ini.",
+	"Di ujung pita, terdengar tanganku memutar kunci."],
+	["Petak umpet","Di layar, aku menutup peti. Sari tertawa dari dalam.",
+	"Baru hitungan ketiga, ia sudah memanggilku dari bawah.",
+	"Aku berlari menyusulnya. Kamera tetap menghadap peti.",
+	"Dua ketukan pendek. Satu panjang."],
+	["Goresan di tutup","Di bawah selimut ada gagang telepon. Kabelnya menembus lantai.",
+	"Lima. Suaranya kini tepat di belakangku. Kunci itu ada di tanganku.",
+	"Di balik tutup peti ada tulisan Sari.",
+	"Kak, kalau aku yang di luar, siapa yang di sini?"],
+	["Hitungan ketujuh","Lampu panel mati. Dari ujung tangga terdengar suaraku sendiri.",
+	"Enam.",
+	"Telepon di seberang jalan mulai berdering.",
+	"Aku masih memegang kunci van."]]
 const CATATAN := [
-	[Vector3(-53,-0.13,-104.9),"Papan petugas","1996. Satu anak hilang. Dua suara menjawab saat namanya dipanggil."],
-	[Vector3(-32,0.72,-120.6),"Buku tamu","Tulisan Ibu. Jangan biarkan anak-anak main petak umpet di lantai atas."],
-	[Vector3(-28.86,-2.6,-122.54),"Layar pengawas","Di setiap rekaman, anak yang keluar rumah memakai wajah yang berbeda."]]
+	[Vector3(-53,-0.13,-104.9),"Papan petugas","Pita B masih bisa diputar balik di meja radio. Simpan dua ketukan pertama."],
+	[Vector3(-32,0.72,-120.6),"Buku tamu","Catatan Ibu. Suara itu bisa meniru kata-kata, tapi tak pernah membalas ketukan."],
+	[Vector3(-28.86,-2.6,-122.54),"Layar pengawas","Bapak mematikan listrik, lalu memutar pita mundur. Kunci peti berputar sendiri."]]
 const AKHIR := [
-	["Nada sambung","Sari mengangkat telepon di ujung lain.","Kali ini aku yang menunggu di dalam peti."],
-	["Jalan pulang","Aku terus menyetir sampai pagi.","Di kursi sebelah, seseorang mulai menghitung."]]
+	["Giliranmu","Aku menjawab, Tujuh. Seketika gagang di tanganku berubah dingin.",
+	"Dari celah tutup peti, kulihat Sari menyeberangi jalan.",
+	"Kuketuk kayu dua kali. Ia mengangkat telepon."],
+	["Jalan pulang","Kukunci semua pintu van. Sampai fajar kursi di sebelahku kosong.",
+	"Di kaca spion, kulihat diriku duduk di belakang.",
+	"Mulutnya bergerak mendahuluiku. Tujuh."],
+	["Pita kosong","Kuputar pita mundur. Dua ketukan pendek. Kubalas satu panjang.",
+	"Dari lantai atas terdengar kunci jatuh. Lalu langkah kaki kecil.",
+	"Sari menggenggam tanganku. Kak, kenapa kamu sudah besar?"]]
 const AWAL := Vector3(-48.8,-1.26,-97.0)
 var dunia := preload("res://dunia.gd").new()
 var pemain := CharacterBody3D.new()
@@ -53,6 +75,7 @@ var saluran := 12
 var santai := false
 var bantuan := true
 var volume := 7
+var musik := 7
 var sensitif := 1.0
 var waktu := 0.0
 var jam := 0.0
@@ -68,6 +91,10 @@ var kejut := 0.0
 var ancaman := 0.0
 
 var waktu_jejak := 0.0
+var penampakan := 0.0
+var terlihat := false
+var mengejar := false
+var asal_jejak := Vector3.ZERO
 
 var arah := 0.0
 var dongak := 0.0
@@ -84,11 +111,14 @@ func _ready():
 	tamat=berkas.get_value("kisah","akhir",0)
 	simpan=berkas.get_value("kisah","tahap",-1)
 	volume=berkas.get_value("opsi","volume",7)
+	musik=berkas.get_value("opsi","musik",7)
 	sensitif=berkas.get_value("opsi","sensitif",1.0)
 	santai=berkas.get_value("opsi","santai",false)
 	bantuan=berkas.get_value("opsi","bantuan",true)
 	atur_volume()
+	AudioServer.add_bus_effect(0,AudioEffectLimiter.new())
 	add_child(dunia)
+	dunia.musik.volume_linear*=musik/7.0
 	add_child(pemain)
 	var bentuk:=CollisionShape3D.new()
 	bentuk.shape=CapsuleShape3D.new()
@@ -153,7 +183,7 @@ func atur_volume():
 
 func catat():
 	if Engine.has_meta("uji"): return
-	for nama in ["volume","sensitif","santai","bantuan"]:
+	for nama in ["volume","musik","sensitif","santai","bantuan"]:
 		berkas.set_value("opsi",nama,get(nama))
 	berkas.set_value("kisah","tahap",simpan)
 	berkas.set_value("kisah","akhir",tamat)
@@ -162,7 +192,7 @@ func catat():
 
 func data_menu():
 	if halaman=="opsi":
-		return ["Volume     %02d"%volume,"Kepekaan     %.1f"%sensitif,"Mode santai     "+("Ya" if santai else "Tidak"),"Penunjuk arah     "+("Ya" if bantuan else "Tidak"),"Layar penuh     "+("Ya" if get_window().mode==Window.MODE_FULLSCREEN else "Tidak"),"Kembali"]
+		return ["Volume     %02d"%volume,"Kepekaan     %.1f"%sensitif,"Mode santai     "+("Ya" if santai else "Tidak"),"Penunjuk arah     "+("Ya" if bantuan else "Tidak"),"Layar penuh     "+("Ya" if get_window().mode==Window.MODE_FULLSCREEN else "Tidak"),"Musik     %02d"%musik,"Kembali"]
 	if halaman=="jeda": return ["Lanjutkan","Ulang dari pos","Panduan","Pengaturan","Menu utama"]
 	var daftar=["Mulai baru","Pengaturan","Panduan","Kredit","Keluar"]
 	if simpan>=0: daftar.push_front("Lanjutkan")
@@ -220,8 +250,18 @@ func perbarui():
 	if tahap in [0,6]:
 		dunia.telepon.play()
 	else: dunia.telepon.stop()
+	atur_sosok()
+
+func atur_sosok():
+	dunia.sosok.visible=false
+	dunia.bisik.stop()
+	terlihat=false
+	penampakan=0
+	mengejar=false
+	ancaman=0
 	if tahap==6:
-		tunda=9.0
+		asal_jejak=pemain.position
+		tunda=5.0
 		waktu_jejak=0.0
 		jejak.clear()
 		dunia.sosok.visible=false
@@ -250,10 +290,13 @@ func ubah(sisi):
 			volume=clampi(volume+sisi,0,10)
 			atur_volume()
 		1: sensitif=clampf(sensitif+sisi*0.1,0.3,2.5)
-		2: santai=not santai
+		2:
+			santai=not santai
+			if tahap==6: atur_sosok()
 		3: bantuan=not bantuan
 		4: layar_penuh()
-		5: ganti(asal)
+		5: musik=clampi(musik+sisi,0,10)
+		6: ganti(asal)
 	catat()
 
 func layar_penuh():
@@ -297,7 +340,7 @@ func interaksi():
 			baca_teks(CERITA[tahap-2])
 			bunyi("metalLatch",0.57)
 		6:
-			akhir=aktif-6
+			akhir=2 if aktif==1 else aktif-6
 			tamat|=1<<akhir
 			simpan=-1
 			catat()
@@ -391,9 +434,13 @@ func sasaran(indeks):
 	if indeks>=8: return CATATAN[indeks-8][0]
 	return TITIK[indeks]
 
+func pita_terbuka():
+	return tahap==6 and baca==7
+
 func terdekat():
 	aktif=-1
 	var calon=[6,7] if tahap==6 else [tahap]
+	if pita_terbuka(): calon.append(1)
 	calon.append_array([8,9,10])
 	for i in calon:
 		var beda=sasaran(i)-mata.position
@@ -440,46 +487,76 @@ func _physics_process(delta):
 	terdekat()
 	hantu(delta)
 
+func jalur_bersih(titik):
+	var sinar=PhysicsRayQueryParameters3D.create(mata.global_position,titik,1,[pemain.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(sinar).is_empty()
+
+# Tunggu sampai lorong masuk pandangan. Satu kilasan per kunjungan.
+func tampakkan(delta,titik):
+	var wujud=dunia.sosok
+	var dada=titik+Vector3.UP
+	var arah_lihat=dada-mata.position
+	if not terlihat and arah_lihat.length()>2.3 and arah_lihat.length()<9.0:
+		if -mata.basis.z.dot(arah_lihat.normalized())>0.72 and jalur_bersih(dada):
+			terlihat=true
+			penampakan=1.45
+			wujud.position=titik
+			wujud.rotation.y=atan2(arah_lihat.x,arah_lihat.z)
+			dunia.kilat=0.62
+			kejut=0.38
+			bunyi("creak3",0.54,-5)
+			info("Empat." if tahap==4 else "Enam.",1.5)
+	penampakan=maxf(0,penampakan-delta)
+	if arah_lihat.length()<1.6: penampakan=0
+	wujud.visible=penampakan>0
+
 func hantu(delta):
-	# Sosok menelusuri jejak pemain sehingga ia juga melewati pintu dan tangga.
-	if tahap!=6 or santai:
-		ancaman=0
-		dunia.sosok.visible=tahap==4 and pemain.position.z< -122 and pemain.position.y<1.1 and pemain.position.distance_to(Vector3(-28.4,-0.2,-129))>2.2
-		dunia.sosok.position=Vector3(-28.4,-0.18,-129)
+	if tahap==4:
+		tampakkan(delta,Vector3(-28.48,-0.18,-127.4))
 		return
-	tunda-=delta
+	if tahap!=6: return
+	var wujud=dunia.sosok
+	if not mengejar:
+		tampakkan(delta,Vector3(-30.1,-3.74,-130.5))
+	if santai: return
+	# Jeda aktif dan jarak aman wajib terpenuhi, termasuk setelah memuat pos.
+	tunda=maxf(0,tunda-delta)
 	waktu_jejak-=delta
 	if waktu_jejak<=0:
 		waktu_jejak=0.12
 		if jejak.is_empty() or jejak.back().distance_to(pemain.position)>0.2: jejak.append(pemain.position)
-	if tunda>0: return
-	var wujud=dunia.sosok
-	if not wujud.visible:
-		wujud.position=jejak.front()
+	if not mengejar:
+		if tunda>0 or penampakan>0 or pemain.position.distance_to(asal_jejak)<4.0: return
+		mengejar=true
+		wujud.position=asal_jejak
 		wujud.visible=true
 		bunyi("doorClose_1",0.63)
 		info("Sorot dia dengan senter. Jangan berhenti.",3.5)
-	var beda=wujud.position+Vector3.UP-mata.position
+	var dada=wujud.position+Vector3.UP
+	var beda=dada-mata.position
+	var dekat=beda.length()<1.0
 	var disorot=senter.visible and -mata.basis.z.dot(beda.normalized())>0.93 and beda.length()<12
+	var bebas=(dekat or disorot) and jalur_bersih(dada)
 	ancaman=clampf(1.0-beda.length()/9,0,1)
-	if jejak.size()>0:
+	if not jejak.is_empty():
 		var tujuan=jejak.front()
 		if wujud.position.distance_to(tujuan)>0.02:
 			var datar=tujuan-wujud.position
 			wujud.rotation.y=atan2(-datar.x,-datar.z)
-			wujud.position=wujud.position.move_toward(tujuan,delta*(0.28 if disorot else 2.16))
+			wujud.position=wujud.position.move_toward(tujuan,delta*(0.28 if disorot and bebas else 2.16))
 		else: jejak.pop_front()
+	dunia.bisik.position=dada
 	if not dunia.bisik.playing and ancaman>0.14:
-		dunia.bisik.position=wujud.position+Vector3.UP
 		dunia.bisik.pitch_scale=randf_range(0.42,0.65)
 		dunia.bisik.play()
-	if beda.length()<1.0:
+	if dekat and bebas:
 		bunyi("creak3",0.35,-2)
 		mulai(6)
 		info("Ia menyusulmu. Lari ke luar atau nyalakan mode santai.",5)
 
 func _process(delta):
 	jam+=delta
+	dunia.campur(delta,musik,ancaman if halaman=="jalan" else 0.0,halaman)
 	jeda=maxf(0,jeda-delta)
 	transisi=maxf(0,transisi-delta)
 	kejut=maxf(0,kejut-delta)
@@ -487,7 +564,7 @@ func _process(delta):
 	if judul: kamera()
 	if judul or halaman=="jalan":
 		dunia.hidup(delta,0 if judul else tahap,not judul and pemain.position.z< -117)
-		if randf()<0.055*delta and tahap!=6:
+		if not judul and randf()<0.055*delta and tahap!=6:
 			dunia.kilat=0.75
 			dunia.bisik.position=pemain.position+mata.basis.z*3
 			dunia.bisik.play()

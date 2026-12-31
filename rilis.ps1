@@ -15,11 +15,11 @@ Copy-Item Panduan.txt build
 if ($LASTEXITCODE) {throw "Impor gagal"}
 & $Godot --headless --export-release Windows build/TheLastReceiver.exe
 if ($LASTEXITCODE) {throw "Ekspor gagal"}
-& $Rcedit build/TheLastReceiver.exe --set-icon seni/ikon.ico --set-version-string ProductName "The Last Receiver" --set-version-string FileDescription "The Last Receiver" --set-version-string CompanyName hairift --set-file-version 2.0.0.0 --set-product-version 2.0.0.0
+& $Rcedit build/TheLastReceiver.exe --set-icon seni/ikon.ico --set-version-string ProductName "The Last Receiver" --set-version-string FileDescription "The Last Receiver" --set-version-string CompanyName hairift --set-file-version 2.1.0.0 --set-product-version 2.1.0.0
 if ($LASTEXITCODE) {throw "Pemasangan ikon gagal"}
 & $Iscc /Q pasang.iss
 if ($LASTEXITCODE) {throw "Pembuatan installer gagal"}
-Compress-Archive -Path build/TheLastReceiver.exe,build/TheLastReceiver.pck,build/Lisensi,build/Panduan.txt -DestinationPath build/The-Last-Receiver-2.0.0-Portable.zip -Force
+Compress-Archive -Path build/TheLastReceiver.exe,build/TheLastReceiver.pck,build/Lisensi,build/Panduan.txt -DestinationPath build/The-Last-Receiver-2.1.0-Portable.zip -Force
 Get-FileHash build/*Setup.exe,build/*Portable.zip -Algorithm SHA256 | ForEach-Object {
     "$($_.Hash)  $([IO.Path]::GetFileName($_.Path))"
 } | Set-Content -Encoding ascii build/SHA256SUMS.txt

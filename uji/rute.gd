@@ -44,6 +44,7 @@ func jalan():
 	g=load("res://utama.tscn").instantiate()
 	root.add_child(g)
 	g.set_physics_process(false)
+	g.baca=0
 	g.mulai(0)
 	await physics_frame
 	await physics_frame
@@ -53,12 +54,18 @@ func jalan():
 	ke(-45.6,-104.2)
 	ke(-50.2,-104.35)
 	pakai(1)
+	ke(-52.75,-104.22)
+	pakai(8)
+	ke(-50.2,-104.35)
 	ke(-28.48,-104.25)
 	ke(-28.48,-116.65)
 	pakai(2)
 	ke(-28.48,-121)
 	ke(-25.3,-120.4)
 	pakai(3)
+	ke(-28.48,-121)
+	ke(-30.72,-121)
+	pakai(9)
 	ke(-28.48,-121)
 	ke(-28.48,-126.5)
 	ke(-35.75,-126.5)
@@ -75,6 +82,8 @@ func jalan():
 	ke(-35.85,-128.3)
 	ke(-35.85,-126.5)
 	ke(-29.48,-126.5)
+	ke(-29.48,-123.65)
+	pakai(10)
 	ke(-29.48,-130.5)
 	ke(-35.9,-130.5)
 	pakai(5)
@@ -96,6 +105,15 @@ func jalan():
 	ke(-57.8,-94.75)
 	pakai(6)
 	if g.akhir!=0 or g.halaman!="akhir": gagal=true
+	g.mulai(6)
+	g.tempatkan(Vector3(-50.2,-1.23,-104.35),g.TITIK[1])
+	if g.baca!=7: gagal=true
+	g.baca=3
+	g.terdekat()
+	if g.aktif==1: gagal=true
+	g.baca=7
+	pakai(1)
+	if g.akhir!=2 or g.halaman!="akhir": gagal=true
 	await create_timer(0.4).timeout
 	g.queue_free()
 	await create_timer(0.65).timeout

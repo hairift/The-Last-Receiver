@@ -12,6 +12,9 @@ func jalan():
 	var g=load("res://utama.tscn").instantiate()
 	root.add_child(g)
 	g.simpan=-1
+	g.baca=0
+	g.musik=7
+	g.volume=7
 	g.tamat=0
 	g.bantuan=true
 	g.santai=false
@@ -25,6 +28,10 @@ func jalan():
 	await foto("bilik")
 	g.interaksi()
 	await foto("cerita")
+	g.mulai(1)
+	g.transisi=0
+	g.tempatkan(Vector3(-54.5,-1.28,-97.7),Vector3(-50,0,-102))
+	await foto("van")
 	g.mulai(2)
 	g.transisi=0
 	g.tempatkan(Vector3(-32,-1.15,-106.8),Vector3(-31,1.8,-120))
@@ -45,11 +52,10 @@ func jalan():
 	g.transisi=0
 	g.tempatkan(Vector3(-32.4,-3.74,-129.6),g.TITIK[5])
 	await foto("bawah")
-	g.mulai(6)
+	g.mulai(4)
 	g.transisi=0
 	g.tempatkan(Vector3(-28.5,-0.19,-122.7),Vector3(-28.5,1.2,-128))
-	g.dunia.sosok.position=Vector3(-28.5,-0.19,-126.5)
-	g.dunia.sosok.visible=true
+	g.hantu(0.02)
 	await foto("sosok")
 	g.ganti("jurnal")
 	await foto("jurnal")

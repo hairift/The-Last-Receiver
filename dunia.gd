@@ -13,6 +13,7 @@ var waktu := 0.0
 var kilat := 0.0
 var terbuka := false
 var rumah: Node3D
+var musik := AudioStreamPlayer.new()
 var suara_malam: AudioStreamPlayer
 var telepon := AudioStreamPlayer3D.new()
 var bisik := AudioStreamPlayer3D.new()
@@ -20,9 +21,15 @@ var bisik := AudioStreamPlayer3D.new()
 func _ready():
 	rumah = preload("res://seni/rumah.glb").instantiate()
 	add_child(rumah)
+	# GLB rumah hanya memuat pintu dan roda. Bodi dari berkas Blender memakai koordinat yang sama.
+	var bodi = preload("res://seni/van.glb").instantiate()
+	add_child(bodi)
+	for bagian in bodi.find_children("*","MeshInstance3D",true,false):
+		atur_kaca(bagian)
 	# Abaikan jaring, tirai, rumput, dan detail yang bisa menjebak pemain.
 	for benda in rumah.find_children("*","MeshInstance3D",true,false):
 		var nama := str(benda.name)
+		if nama.begins_with("Puerta_"): atur_kaca(benda)
 		if nama=="Telefono":
 			var pusat=Vector3(-57.795,0,-92.675)
 			benda.global_transform=Transform3D(Basis(Vector3.UP,PI),pusat*2)*benda.global_transform
@@ -35,7 +42,7 @@ func _ready():
 				pasang_tabrakan(benda)
 				break
 	# Batas van dan daun pintu terpisah dari detail dekorasi.
-	penghalang(Vector3(-50,0,-102),Vector3(4.7,2.5,2.15))
+	penghalang(Vector3(-50.09,0,-101.92),Vector3(5.82,2.32,2.36))
 	penghalang(Vector3(-28.49,0.88,-117.97),Vector3(0.96,2.15,0.05)).name="Kunci"
 	var langit := ProceduralSkyMaterial.new()
 	langit.sky_top_color=Color("050818")
@@ -94,8 +101,14 @@ func _ready():
 	add_child(suara_malam)
 	suara_malam.stream=preload("res://suara/malam.ogg")
 	suara_malam.stream.loop=true
-	suara_malam.volume_db=-12
+	suara_malam.volume_db=-4
 	suara_malam.play()
+	add_child(musik)
+	musik.stream=preload("res://suara/hutan.ogg")
+	musik.stream.loop=true
+	musik.pitch_scale=0.62
+	musik.volume_db=-9
+	musik.play()
 	add_child(telepon)
 	telepon.stream=preload("res://suara/dering.ogg")
 	telepon.stream.loop=true
@@ -151,7 +164,7 @@ func hidup(delta, tahap, di_dalam):
 	bulan.light_energy=0.082+kilat*1.15
 	lingkungan.fog_density=lerpf(lingkungan.fog_density,0.013 if di_dalam else 0.029,delta*3)
 	lingkungan.fog_light_energy=0.72+kilat*0.5
-	suara_malam.volume_db=lerpf(suara_malam.volume_db,-24 if di_dalam else -12,delta*3)
+	suara_malam.volume_db=lerpf(suara_malam.volume_db,-15 if di_dalam else -4,1-exp(-3*delta))
 	televisi.light_energy=(1.25+0.3*sin(waktu*45)+0.25*cos(waktu*67)) if tahap in [2,3,5] else 0.06
 	bilik.light_energy=1.45+0.5*sin(waktu*5) if tahap in [0,6] else 0.38
 	teras.light_energy=2.3 if fmod(waktu,7)>0.12 else 0.08
@@ -160,3 +173,21 @@ func hidup(delta, tahap, di_dalam):
 
 
 
+
+
+# Perubahan nada mengikuti jarak pengejar. Jeda dan dialog tetap memiliki latar.
+func campur(delta, level, ancaman, halaman):
+	var redup = 5.0 if halaman in ["jeda","baca","jurnal"] else 0.0
+	var bobot = 1.0-exp(-2.0*delta)
+	var sasaran = db_to_linear(-9.0+4*ancaman-redup)*level/7.0
+	musik.volume_linear=lerpf(musik.volume_linear,sasaran,bobot) if level>0 else 0.0
+	musik.pitch_scale=lerpf(musik.pitch_scale,0.62+0.24*ancaman,bobot)
+
+func atur_kaca(bagian):
+	for i in bagian.mesh.get_surface_count():
+		var bahan=bagian.mesh.surface_get_material(i)
+		if bahan and bahan.resource_name.begins_with("Vidrio"):
+			var kaca=bahan.duplicate()
+			kaca.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+			kaca.albedo_color=Color(0.32,0.42,0.52,0.52)
+			bagian.set_surface_override_material(i,kaca)

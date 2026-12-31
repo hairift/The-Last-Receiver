@@ -18,9 +18,10 @@ flowchart TD
    F --> G{Pilihan pulang}
    G --> H[Telepon]
    G --> I[Van]
+   G -->|Tiga catatan| J[Putar pita mundur]
 ~~~
 
-Tiga catatan opsional ada di papan petugas, meja di ruang kiri, dan layar pengawas bawah tanah. Koleksinya tetap tersimpan bila pemain menamatkan cerita. Dua akhir dibedakan oleh benda terakhir yang dipilih, bukan oleh jumlah catatan.
+Tiga catatan opsional ada di papan petugas, meja di ruang kiri, dan layar pengawas bawah tanah. Koleksinya tetap tersimpan bila pemain menamatkan cerita. Bila ketiganya sudah terbaca, meja radio kembali aktif setelah listrik padam. Telepon dan van tetap bisa dipilih.
 
 <details>
 <summary><b>Panduan lengkap bila tersesat. Mengandung bocoran.</b></summary>
@@ -31,7 +32,7 @@ Tiga catatan opsional ada di papan petugas, meja di ruang kiri, dan layar pengaw
 4. Keluar ke tengah rumah, naik tangga, belok kanan, dan cari pintu di sebelah kanan mendekati ujung lorong. Lihat ke bawah di dekat peti.
 5. Turun ke lantai dasar. Berjalan lewat dapur menuju ujung seberang tangga pertama. Susuri tangga sempit yang turun di bawah tangga tadi. Cari kabel di tembok dan panel kecil yang berdenyut merah.
 6. Setelah menarik sakelar, kembali lewat tangga yang sama. Dalam mode biasa, sosok menyusuri rute yang baru dilewati pemain. Sorot dengan senter untuk memperlambatnya atau berlari menjauh. Bila tertangkap, pemain kembali ke tahap terakhir.
-7. Jawab telepon di bilik atau berinteraksi dengan bagian belakang van di sisi jalan. Keduanya bisa dipilih di mode santai.
+7. Jawab telepon di bilik atau berinteraksi dengan bagian belakang van di sisi jalan. Pilihan ketiga ada di meja monitor setelah tiga catatan terkumpul. Semua tersedia di mode santai.
 
 </details>
 
@@ -43,7 +44,7 @@ Tiga catatan opsional ada di papan petugas, meja di ruang kiri, dan layar pengaw
 | dunia.gd | Model GLB, pencahayaan, suara spasial, pintu, kabut dan permukaan tabrakan |
 | layar.gd | Menu, panduan, jurnal, dialog dan penunjuk dalam bidang 1280 × 720 |
 | film.gdshader | Butiran gambar, hujan, penggelapan tepi dan gangguan visual |
-| uji/rute.gd | Pengujian fisika dan interaksi dari jalan sampai kedua akhir |
+| uji/rute.gd | Pengujian fisika dan interaksi dari jalan sampai ketiga akhir |
 | uji/perilaku.gd | Pengujian menu, senter, jeda, saluran, pengejaran dan mode santai |
 | uji/foto.gd | Pengambilan gambar viewport tanpa menimpa simpanan pemain |
 | uji/ukur.gd dan uji/cek.gd | Pemeriksaan ketinggian tangga serta nama dan ukuran model |
@@ -57,11 +58,13 @@ Tiga catatan opsional ada di papan petugas, meja di ruang kiri, dan layar pengaw
 
 **Interaksi.** Jarak antara mata dan benda dihitung dengan $d=\lVert p_{benda}-p_{mata}\rVert$. Jarak benda utama harus kurang dari 2,15 unit dan catatan kurang dari 1,65 unit. Hasil kali titik antara arah pandang dan arah ke benda harus melebihi 0,33. Pengujian ini memakai arah dan jarak, sehingga benda yang dekat dengan sekat tipis kadang bisa dipilih dari samping.
 
-**Pengejaran.** Jejak diambil setiap 0,12 detik bila posisi telah bergeser lebih dari 0,2 unit. Sosok mulai bergerak setelah sembilan detik permainan aktif. Lajunya 2,16 unit per detik atau 0,28 saat disorot dari jarak di bawah 12 unit. Gangguan gambar mengikuti $\max(0,1-d/9)$ hingga nilai satu. Mode santai mematikan pengejaran, sedangkan penampakan cerita tetap ada.
+**Pengejaran.** Jejak diambil setiap 0,12 detik bila posisi telah bergeser lebih dari 0,2 unit. Sosok muncul sesaat ketika lorong terlihat tanpa penghalang. Setelah listrik mati, pengejaran baru aktif setelah lima detik bermain dan saat pemain berjarak minimal empat unit dari titik awal. Dinding menghalangi sorot dan tangkapan. Lajunya 2,16 unit per detik atau 0,28 saat disorot dari jarak di bawah 12 unit. Gangguan gambar mengikuti $\max(0,1-d/9)$ hingga nilai satu. Mode santai mematikan pengejaran, sedangkan penampakan cerita tetap ada.
 
-**Simpanan.** File lokal berada di `%APPDATA%\Godot\app_userdata\The Last Receiver\sambungan.cfg`. Nilai tahap menyimpan titik pemeriksaan. Tiga bit untuk catatan dan dua bit untuk akhir menyimpan koleksi pemain. Mulai baru mengganti tahap. Uji otomatis menonaktifkan penulisan file ini.
+**Audio.** Musik berulang sejak menu. Dengan ancaman $a$ antara 0 dan 1, faktor kecepatan menuju $0.62+0.24a$ dan volume dasar menuju $-9+4a$ dB. Pilihan musik mengalikan amplitudo dengan nilai pengaturan dibagi tujuh. Saat membaca, musik mereda 5 dB. Suasana malam turun 11 dB saat masuk rumah.
+
+**Simpanan.** File lokal berada di `%APPDATA%\Godot\app_userdata\The Last Receiver\sambungan.cfg`. Nilai tahap menyimpan titik pemeriksaan. Tiga bit untuk catatan dan tiga bit untuk akhir menyimpan koleksi pemain. Mulai baru mengganti tahap. Uji otomatis menonaktifkan penulisan file ini.
 
 ## Batas pengujian
 
-Rute pengujian menggunakan gerak dan tabrakan permainan dengan titik antara yang ditentukan. Ia menguji kedua pilihan akhir secara terpisah di bagian luar. Perilaku pengejaran diuji secara terpisah dari rute. Galeri memakai posisi kamera terpilih untuk memperlihatkan ruangan. Hasil ini tidak mengukur waktu bermain manusia, kenyamanan pengguna, atau performa semua perangkat.
+Rute pengujian menggunakan gerak dan tabrakan permainan dengan titik antara yang ditentukan. Ia menguji ketiga pilihan akhir secara terpisah di bagian luar. Perilaku pengejaran diuji secara terpisah dari rute. Galeri memakai posisi kamera terpilih untuk memperlihatkan ruangan. Hasil ini tidak mengukur waktu bermain manusia, kenyamanan pengguna, atau performa semua perangkat.
 
