@@ -69,7 +69,7 @@ Game memilih alamat IPv4 privat. Saat sesi baru, 16 byte acak dikodekan sebagai 
 
 ### Halaman opsional Vercel
 
-Publikasikan direktori web sebagai proyek statis tanpa proses build. Tambahkan bagian berikut ke project.godot sebelum ekspor. Ganti domain contoh dengan domain deployment yang sebenarnya.
+Halaman [Kendali HP](https://kamikaze-fpv-hairift.vercel.app) menerima tautan dari QR lokal. Untuk membuat salinan sendiri, publikasikan direktori web sebagai proyek statis tanpa proses build. Tambahkan bagian berikut ke project.godot sebelum ekspor. Ganti domain contoh dengan domain deployment yang sebenarnya.
 
 ~~~ini
 [kendali]
@@ -89,3 +89,4 @@ QR kemudian membuka halaman tersebut dengan alamat lokal dan jalur sesi pada fra
 | Galeri | Ambil gambar viewport setelah frame selesai. QR memakai alamat dan token contoh |
 
 Pengujian otomatis tidak mengukur kenyamanan terbang, latensi Wi-Fi antargawai, kompatibilitas setiap driver atau kualitas suara di setiap speaker. Model dan animasi bergaya low-poly. Efek mesin berasal dari sampel kendaraan yang diubah tinggi nadanya.
+

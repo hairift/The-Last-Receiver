@@ -4,7 +4,7 @@
 <title>Kamikaze FPV · Kendali</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}
-body{background:#0d1e27;color:#fff;font:bold 16px system-ui;margin:0;text-align:center}
+article,article *{touch-action:pan-y}body{background:#0d1e27;color:#fff;font:bold 16px system-ui;margin:0;text-align:center}
 header{display:flex;justify-content:space-between;padding:3vh 5vw;color:#ffd04a}
 main{display:flex;align-items:center;justify-content:space-evenly;height:80dvh}
 section{display:grid;justify-items:center;gap:8px;font-size:12px;letter-spacing:2px}
@@ -54,5 +54,27 @@ async function kirim(){
  setTimeout(kirim,32)
 }
 if(/^\/[a-f0-9]{32}$/.test(location.pathname))kirim()
-else statusHP.textContent='Tekan H di game dan pindai QR'
+else if(!lokal.test(tujuan)){
+ statusHP.textContent='Operasi SAR'
+ document.querySelector('main').outerHTML=`
+ <article style="margin:7vh auto;padding:0 6vw;max-width:530px;text-align:left">
+ <img src="logo.svg" width="66" alt="">
+ <h1 style="font-size:clamp(38px,8vw,64px);letter-spacing:-2px;line-height:1;margin:20px 0"><i style="background:none;box-shadow:none">KENDALI HP</i></h1>
+ <p style="font-weight:500;line-height:1.6;color:#c8dce1">Sambungkan HP dan PC ke Wi-Fi pribadi yang sama. Tekan <b>H</b> di game. Pindai QR dengan kamera HP atau tempel tautannya di sini.</p>
+ <form><input aria-label="Tautan sesi QR" placeholder="Tempel tautan dari QR" required autocomplete="off" style="box-sizing:border-box;background:#193440;color:white;padding:16px;font-size:16px;border:1px solid #73949d;width:100%;user-select:text;touch-action:auto">
+ <button style="width:100%;margin:12px 0;font-size:16px">BUKA STIK SENTUH</button></form>
+ <p id="pesan" role="status" style="color:#ffd04a"></p>
+ <p style="font-size:14px;color:#9ebbc4;font-weight:400">Tautan diperiksa di HP. Stik terhubung langsung ke game lewat jaringan lokal.</p>
+ <a style="color:#ffd04a" href="https://github.com/hairift/Kamikaze/releases/latest">Unduh game Windows</a>
+ </article>`
+ document.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  const alamat=document.querySelector('input').value.trim().replace(/^http:\/\//,'')
+  if(lokal.test(alamat))location.replace('http://'+alamat)
+  else document.querySelector('#pesan').textContent='Tautan tidak cocok. Salin tautan QR dari game.'
+ }
+}
+
 </script></html>
+
+

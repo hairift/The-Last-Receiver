@@ -77,21 +77,22 @@ Hubungkan PC dan HP ke Wi-Fi pribadi yang sama. Tekan **H**. Jika PC punya beber
 
 Game menyajikan halaman lokal lewat HTTP pada port TCP 8793, tanpa enkripsi. Gunakan jaringan tepercaya dan jangan bagikan QR. Bila tidak tersambung, periksa izin firewall untuk jaringan privat, alamat adaptor dan isolasi klien Wi-Fi. Input HP kembali netral jika tidak ada paket selama 350 milidetik.
 
-Folder [web](web) dapat dipublikasikan sebagai situs statis di Vercel. Konfigurasi opsional dijelaskan di [rancangan](dok/RANCANGAN.md). Rilis ini menggunakan koneksi lokal langsung. Situs publik tidak diperlukan.
+Jika kamera hanya menyalin tautan, buka **[Kendali HP di Vercel](https://kamikaze-fpv-hairift.vercel.app)** dan tempel tautan QR. Halaman publik memeriksa format alamat di HP, lalu membuka stik dari game melalui Wi-Fi. Konfigurasi opsional dijelaskan di [rancangan](dok/RANCANGAN.md). Rilis ini menggunakan koneksi lokal langsung. Situs publik tidak diperlukan.
 
 ## Pengembangan
 
 Buka project.godot di Godot 4.5.1 Standard dan jalankan dengan F5. Untuk membuat rilis, pasang template ekspor Windows yang sesuai, rcedit dan Inno Setup 6. Sesuaikan lokasi executable bila belum ada di PATH.
 
 ~~~powershell
-godot --headless --import
+godot --headless --import --verbose
 godot --headless --script res://uji/kendali.gd --quit-after 600
 godot --audio-driver Dummy --script res://uji/pratinjau.gd --quit-after 220
 .\rilis.ps1 -Godot godot -Rcedit rcedit -Iscc ISCC
 ~~~
 
-Uji kedua memerlukan layar grafis dan menulis ulang PNG galeri. Hasil ekspor ada di folder build. Rekor dan volume tersimpan di `%APPDATA%\Godot\app_userdata\Kamikaze FPV\pilot.cfg`.
+Jika impor pertama terhenti saat memuat font, ulangi perintah impor di atas. Uji kedua memerlukan layar grafis dan menulis ulang PNG galeri. Hasil ekspor ada di folder build. Rekor dan volume tersimpan di `%APPDATA%\Godot\app_userdata\Kamikaze FPV\pilot.cfg`.
 
 **[Rancangan, rumus dan skenario uji](dok/RANCANGAN.md)** · **[Panduan ringkas](Panduan.txt)** · **[Kredit aset](KREDIT.md)**
 
 Hak cipta 2026 hairift. Kode game dan halaman kendali memakai [lisensi MIT](LICENSE). Lisensi aset, pustaka dan mesin tercantum dalam kredit.
+
